@@ -1,0 +1,208 @@
+.mahjong-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  justify-content: stretch;
+  flex: none;
+  vertical-align: middle;
+  width: var(--tile-w, 42px);
+  height: var(--tile-h, auto);
+  aspect-ratio: 0.707;
+  border: 1px solid #c9b590;
+  border-bottom-color: #a38963;
+  border-radius: var(--tile-radius, 12% / 8.5%);
+  background: linear-gradient(112deg, #f2e5ce, #dec8a2);
+  box-shadow: 0 1px 1px #121b1c32, 0 2px 3px #0d181c28;
+  box-sizing: border-box;
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.mahjong-tile--face .tile-surface {
+  position: absolute;
+  inset: 0 0 6%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: inherit;
+  background: linear-gradient(132deg, #fffdf3 3%, #fcf7e8 55%, #f6ecd5 100%);
+  box-shadow: inset 0 1px #ffffffdc, inset 0 -1px #bca37b81, inset 1px 0 #fffbebd9;
+}
+
+.mahjong-tile--back {
+  border-color: #64a58a;
+  border-bottom-color: #1a523f;
+  background: linear-gradient(145deg, #33826a, #16543f);
+}
+
+.mahjong-tile--back .tile-surface {
+  position: absolute;
+  inset: 8% 10% 11%;
+  border: 1px solid #a9d3ae44;
+  border-radius: 11% / 8%;
+  background:
+    repeating-linear-gradient(45deg, #b2d8b91c 0 1px, #123e2c10 1px 3px, transparent 3px 5px),
+    repeating-linear-gradient(-45deg, #b2d8b91a 0 1px, transparent 1px 5px),
+    #1d6553;
+  box-shadow: inset 0 1px 2px #092d209c, 0 1px #bce8c114;
+}
+
+.tile-characters,
+.tile-honor {
+  font-family: 'Jade Tile Serif', 'Noto Serif CJK HK', 'Noto Serif CJK TC', 'Songti TC', 'PMingLiU', 'Noto Sans CJK TC', serif;
+  font-weight: 800;
+  color: #293a37;
+}
+
+.tile-characters {
+  display: grid;
+  justify-items: center;
+  line-height: 1.03;
+  font-size: 18px;
+  font-size: 47cqw;
+  transform: translateY(-1%);
+}
+
+.tile-characters b {
+  font-weight: inherit;
+}
+
+.tile-characters b:last-child {
+  color: #9c382e;
+  font-size: 1.12em;
+}
+
+.tile-honor {
+  color: var(--pip-ink, #293a37);
+  font-size: 26px;
+  font-size: 71cqw;
+  line-height: 1;
+  transform: translateY(-4%);
+}
+
+.tile-ink--ink { --pip-ink: #293a37; }
+.tile-ink--jade { --pip-ink: #267052; }
+.tile-ink--red { --pip-ink: #a63d33; }
+.tile-ink--blue { --pip-ink: #354b58; }
+
+.tile-pips {
+  position: absolute;
+  inset: 6% 5% 7%;
+}
+
+.tile-mark {
+  display: block;
+  position: absolute;
+  left: var(--pip-x);
+  top: var(--pip-y);
+  transform: translate(-50%, -50%);
+  color: var(--pip-ink);
+}
+
+.tile-mark--circle {
+  width: 27%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, currentColor 0 23%, transparent 24% 37%, currentColor 38% 62%, transparent 64%);
+}
+
+.tile-pips--circle.tile-pips--rank-1 .tile-mark {
+  width: 77%;
+  background:
+    radial-gradient(circle, #a63d33 0 14%, transparent 15% 24%, currentColor 25% 32%, transparent 33% 43%, currentColor 44% 51%, transparent 52% 58%, currentColor 59% 67%, transparent 69%),
+    repeating-conic-gradient(from 9deg, transparent 0deg 10deg, #267052 10deg 20deg, transparent 20deg 30deg);
+  clip-path: circle(48%);
+}
+
+.tile-pips--circle.tile-pips--rank-2 .tile-mark { width: 44%; }
+.tile-pips--circle.tile-pips--rank-3 .tile-mark { width: 34%; }
+.tile-pips--circle.tile-pips--rank-4 .tile-mark,
+.tile-pips--circle.tile-pips--rank-5 .tile-mark { width: 31%; }
+.tile-pips--circle.tile-pips--rank-7 .tile-mark,
+.tile-pips--circle.tile-pips--rank-8 .tile-mark,
+.tile-pips--circle.tile-pips--rank-9 .tile-mark { width: 25%; }
+
+.tile-mark--bamboo {
+  width: 15%;
+  height: 26%;
+  border-radius: 33%;
+  background: repeating-linear-gradient(180deg, currentColor 0 29%, #f3d8a6 30% 34%, currentColor 35% 65%, #f3d8a6 66% 70%, currentColor 71% 100%);
+  box-shadow: inset -1px 0 #16342343;
+}
+
+.tile-pips--bamboo.tile-pips--rank-2 .tile-mark {
+  width: 22%;
+  height: 28%;
+}
+
+.tile-pips--bamboo.tile-pips--rank-7 .tile-mark,
+.tile-pips--bamboo.tile-pips--rank-9 .tile-mark { height: 21%; }
+
+.tile-pips--bamboo.tile-pips--rank-8 .tile-mark {
+  width: 13%;
+  height: 19%;
+  transform: translate(-50%, -50%) rotate(27deg);
+}
+
+.tile-pips--bamboo.tile-pips--rank-8 .tile-mark:nth-child(2n) {
+  transform: translate(-50%, -50%) rotate(-27deg);
+}
+
+.tile-white-dragon {
+  width: 56%;
+  height: 66%;
+  border: max(1px, 4.4cqw) solid #374e59;
+  border-radius: 15%;
+  background: #fffaf2;
+  box-shadow: inset 0 0 0 1px #6d879255;
+  box-sizing: border-box;
+}
+
+.tile-bird {
+  position: absolute;
+  inset: 10% 10% 12%;
+}
+
+.tile-bird i {
+  position: absolute;
+  display: block;
+}
+
+.tile-bird i:nth-child(1) {
+  width: 30%;
+  height: 65%;
+  left: 27%;
+  top: 16%;
+  border-radius: 70% 6% 62% 44%;
+  background: repeating-linear-gradient(144deg, #2d664b 0 19%, #73a66b 20% 27%, #285c42 29% 41%);
+  transform: rotate(-35deg);
+}
+
+.tile-bird i:nth-child(2) {
+  width: 47%;
+  height: 45%;
+  top: 44%;
+  left: 30%;
+  border-radius: 80% 30% 70% 35%;
+  background: radial-gradient(ellipse at 48% 32%, #8db071 0 20%, #2f7753 22% 42%, #285b40 44%);
+  transform: rotate(-40deg);
+}
+
+.tile-bird i:nth-child(3) {
+  width: 29%;
+  height: 25%;
+  top: 27%;
+  left: 61%;
+  border-radius: 65% 45% 55% 35%;
+  background: radial-gradient(circle at 65% 44%, #fff3d1 0 9%, #7c2c24 12% 21%, #a63d33 23%);
+  transform: rotate(14deg);
+}
+
+.tile-bird i:nth-child(4) {
+  width: 16%;
+  height: 12%;
+  top: 36%;
+  left: 82%;
+  background: #a87b34;
+  clip-path: polygon(0 0, 100% 52%, 0 100%);
+}
