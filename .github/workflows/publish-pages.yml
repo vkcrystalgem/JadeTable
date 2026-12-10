@@ -1,0 +1,69 @@
+name: Publish Jade Table to GitHub Pages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-jade-table
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check deployment credential
+        env:
+          PAGES_DEPLOY_TOKEN: ${{ secrets.PAGES_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$PAGES_DEPLOY_TOKEN" ]; then
+            echo "::error::Set the PAGES_DEPLOY_TOKEN Actions secret to a fine-grained token with Contents read/write access to vkcrystalgem/vkcrystalgem.github.io."
+            exit 1
+          fi
+
+      - name: Check out Jade Table
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          persist-credentials: false
+
+      - name: Check out the Pages repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: vkcrystalgem/vkcrystalgem.github.io
+          ref: master
+          path: pages
+          token: ${{ secrets.PAGES_DEPLOY_TOKEN }}
+
+      - name: Copy game files into the Pages repository
+        shell: bash
+        run: |
+          git -C pages rm -rq --ignore-unmatch -- JadeTable
+          mkdir -p pages/JadeTable
+          files=(
+            source/index.html source/style.css source/tiles.css
+            source/app.js source/engine.js source/game-ui.js source/locale.js
+            source/tiles.js source/winning-examples.js source/assets
+          )
+          cp -R -- "${files[@]}" pages/JadeTable/
+          git -C pages add -A -- JadeTable
+
+      - name: Commit and push the updated game
+        shell: bash
+        env:
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          if git -C pages diff --cached --quiet; then
+            echo "Jade Table is already up to date."
+            exit 0
+          fi
+
+          git -C pages config user.name 'github-actions[bot]'
+          git -C pages config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C pages commit -m "Publish Jade Table ${SOURCE_COMMIT}"
+          git -C pages push origin HEAD:refs/heads/master

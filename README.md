@@ -2,6 +2,8 @@
 
 Jade Table is a single-player Guangdong Mahjong game. Play against three computer opponents, choose from six playing styles, and learn the house rules in English, Traditional Chinese (繁體中文), or Simplified Chinese (简体中文).
 
+[Play Jade Table online](https://vkcrystalgem.github.io/JadeTable/)
+
 ## Run locally
 
 Clone the repository and serve it with Python 3.
@@ -30,6 +32,14 @@ Use **Hint** for a suggested discard or claim, and **Sort hand** to arrange your
 - Add the qualifying fan, capped at 8. The base payment is `2^fan`. For a self-draw, each opponent pays the base. For a win on a discard, the discarder pays three times the base.
 
 The **Rules & scoring** page explains the complete rules, payment examples, and ten illustrated winning hands. [Open the local rules](http://127.0.0.1:8000/#rules)
+
+## Publish a release
+
+The **Publish Jade Table to GitHub Pages** workflow copies the published release's game files into `JadeTable/` on the `master` branch of `vkcrystalgem/vkcrystalgem.github.io`.
+
+1. Create a fine-grained GitHub personal access token with access to `vkcrystalgem/vkcrystalgem.github.io` and **Contents** set to **Read and write**. [Create a fine-grained token](https://github.com/settings/personal-access-tokens/new)
+2. Save the token as the `PAGES_DEPLOY_TOKEN` repository secret in **JadeTable → Settings → Secrets and variables → Actions**. [Manage Jade Table Actions secrets](https://github.com/vkcrystalgem/JadeTable/settings/secrets/actions)
+3. Publish a GitHub release to deploy its tagged commit. To deploy on demand, run the workflow manually from the **Actions** tab. [Open the deployment workflow](https://github.com/vkcrystalgem/JadeTable/actions/workflows/publish-pages.yml)
 
 ## Project files
 
